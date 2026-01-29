@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoleSim AI | Engineering Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Outfit:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="glow-bg"></div>
+    <div class="container">
+        <header>
+            <div class="logo">SOLE<span>SIM</span> <small>PREDICTIVE AI</small></div>
+            <div class="status">UNIT STATUS: <span id="unit-status" class="active-text">DIAGNOSING</span></div>
+        </header>
+
+        <div class="main-grid">
+            <aside class="sidebar card">
+                <section>
+                    <h3>Material Profile</h3>
+                    <div class="control-group">
+                        <label>Sole Material</label>
+                        <select id="select-material" onchange="updateMaterial()">
+                            <option value="eva">EVA (Ethylene Vinyl Acetate)</option>
+                            <option value="pu">PU (Polyurethane)</option>
+                            <option value="tpu">TPU (Thermoplastic Poly)</option>
+                            <option value="rubber">Vulcanized Rubber</option>
+                            <option value="memory">Memory Foam</option>
+                        </select>
+                    </div>
+                </section>
+
+                <hr class="divider">
+
+                <section>
+                    <h3>User Biometrics</h3>
+                    <div class="control-group">
+                        <label>Body Weight: <span id="val-weight">70</span>kg</label>
+                        <input type="range" id="input-weight" min="40" max="150" value="70">
+                    </div>
+                    <div class="control-group">
+                        <label>Foot Size (EU): <span id="val-size">42</span></label>
+                        <input type="range" id="input-size" min="30" max="50" value="42">
+                    </div>
+                </section>
+
+                <hr class="divider">
+
+                <section>
+                    <h3>Design Parameters</h3>
+                    <div class="control-group">
+                        <label>Heel Thickness: <span id="val-heel">54</span>mm</label>
+                        <input type="range" id="input-heel" min="10" max="80" value="54">
+                    </div>
+                    <div class="control-group">
+                        <label>Material Stiffness: <span id="val-stiff">5</span></label>
+                        <input type="range" id="input-stiff" min="1" max="10" value="5">
+                    </div>
+                    <div class="control-group">
+                        <label>Arch Support: <span id="val-arch">4</span></label>
+                        <input type="range" id="input-arch" min="1" max="10" value="4">
+                    </div>
+                </section>
+
+                <hr class="divider">
+
+                <section>
+                    <h3>Structural Details</h3>
+                    <div class="control-group">
+                        <label>Midsole Density: <span id="val-density">0.32</span> g/cm³</label>
+                        <input type="range" id="input-density" min="10" max="60" value="32">
+                    </div>
+                    <div class="control-group">
+                        <label>Tread Groove Depth: <span id="val-groove">3</span>mm</label>
+                        <input type="range" id="input-groove" min="0" max="8" value="3">
+                    </div>
+                    <div class="control-group">
+                        <label>Heel-to-Toe Drop: <span id="val-drop">10</span>mm</label>
+                        <input type="range" id="input-drop" min="0" max="15" value="10">
+                    </div>
+                </section>
+
+                <hr class="divider">
+
+                <section>
+                    <h3>Usage Simulation</h3>
+                    <div class="control-group">
+                        <label>Usage Time: <span id="val-time">5</span> Months</label>
+                        <input type="range" id="input-time" min="0" max="36" value="5">
+                    </div>
+                    <div class="mode-btns">
+                        <button onclick="setMode('static')" id="btn-static" class="active">Static</button>
+                        <button onclick="setMode('walking')" id="btn-walk">Walking</button>
+                    </div>
+                </section>
+            </aside>
+
+            <section class="visualizer card">
+                <div class="viz-header">
+                    <h3>Pressure & Wear Map</h3>
+                    <div class="comfort-badge">Comfort Index: <span id="comfort-score">70</span>%</div>
+                </div>
+                <div class="foot-viewport">
+                    <div class="foot-container">
+                        <div class="foot-frame" id="foot-scaler">
+                            <svg class="foot-svg" viewBox="0 0 200 400">
+                                <path
+                                    d="M100,380 C60,380 40,350 40,300 C40,250 60,220 60,180 C60,140 40,100 40,60 C40,20 80,10 100,10 C120,10 160,20 160,60 C160,100 140,140 140,180 C140,220 160,250 160,300 C160,350 140,380 100,380 Z"
+                                    fill="none" stroke="rgba(0, 242, 255, 0.4)" stroke-width="2" />
+                            </svg>
+                            <div class="heat-point h-toe" id="heat-toe"></div>
+                            <div class="heat-point h-mid" id="heat-mid"></div>
+                            <div class="heat-point h-heel" id="heat-heel"></div>
+                            <div class="scanner-bar"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="legend">
+                    <span>Low Pressure</span>
+                    <div class="gradient-bar"></div>
+                    <span>High Wear</span>
+                </div>
+            </section>
+
+            <aside class="analytics card">
+                <div class="card-header">
+                    <h3>Biomechanical Analysis</h3>
+                    <div class="live-indicator"><span class="pulse-dot"></span> LIVE DATA</div>
+                </div>
+
+                <div class="chart-container" style="height: 220px;">
+                    <canvas id="pressureChart"></canvas>
+                </div>
+
+                <div class="integrity-suite">
+                    <div class="report-item">
+                        <span>Expected Lifespan</span>
+                        <strong id="sole-life">--</strong>
+                    </div>
+                    <div class="report-item">
+                        <span>Structural Safety</span>
+                        <strong id="def-risk">OPTIMAL</strong>
+                    </div>
+                </div>
+
+                <div class="ai-box">
+                    <div id="ai-text">Analyzing gait parameters...</div>
+                </div>
+                <p class="note">
+                    *Simulation based on biomechanical approximations & material reference data.
+                </p>
+            </aside>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
